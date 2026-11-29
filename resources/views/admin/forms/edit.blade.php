@@ -75,6 +75,7 @@
                     <div id="fields-container" class="space-y-4">
                         @foreach($form->fields as $index => $field)
                             <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 relative field-row space-y-3">
+                                <input type="hidden" name="fields[{{ $index }}][id]" value="{{ $field->id }}">
                                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                                     <div class="form-control md:col-span-3">
                                         <label class="label py-1"><span class="label-text text-xs font-bold text-slate-600">اسم الحقل</span></label>
@@ -217,7 +218,12 @@
 
     document.getElementById('fields-container').addEventListener('click', function(e) {
         if (e.target.classList.contains('remove-field-btn')) {
-            e.target.closest('.field-row').remove();
+            const row = e.target.closest('.field-row');
+            if (row.querySelector('input[name$="[id]"]') &&
+                !confirm('حذف هذا الحقل سيحذف كل إجابات الطلاب المرتبطة به بعد الحفظ. هل أنت متأكد؟')) {
+                return;
+            }
+            row.remove();
         }
     });
 </script>

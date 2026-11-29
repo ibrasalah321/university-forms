@@ -32,6 +32,14 @@ class Form extends Model
     
 
 
+    /**
+     * تقييد الاستعلام بالنماذج التي أنشأها مستخدم معيّن
+     */
+    public function scopeOwnedBy($query, $userId)
+    {
+        return $query->where('created_by', $userId);
+    }
+
     public function creator()
     {
         return $this->belongsTo(User::class, 'created_by');

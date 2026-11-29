@@ -5,17 +5,19 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Form;
 use App\Models\Submission;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        // جلب إحصائيات سريعة لعرضها في الـ Dashboard
-        $totalForms = Form::count();
-        $activeForms = Form::where('status', 'published')->count();
-        $totalSubmissions = Submission::count();
+        // إحصائيات نماذج الأدمن الحالي فقط
+        $forms = Form::ownedBy(Auth::id());
 
-        return view('admin.dashboard' , compact('totalForms', 'activeForms', 'totalSubmissions'));
+        $totalForms = (clone $forms)->count();
+        $activeForms = (clone $forms)->where('status', 'published')->count();
+        $totalSubmissions = Submission::whereIn('form_id', (clone $forms)->select('id'))->count();
+
+        return view('admin.dashboard', compact('totalForms', 'activeForms', 'totalSubmissions'));
     }
 }

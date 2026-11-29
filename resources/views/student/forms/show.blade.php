@@ -118,11 +118,13 @@
                         @elseif($field->field_type === 'file') 
                             <div class="border-2 border-gray-700 rounded-lg p-2 bg-white"> 
                                 <input type="file"  
-                                       name="answers[{{ $field->id }}]"  
+                                       name="answers[{{ $field->id }}]"
+                                       accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.zip"
                                        class="file-input file-input-bordered w-full bg-white border border-gray-700 text-gray-900 font-bold rounded-md shadow-sm" 
-                                       {{ $field->is_required ? 'required' : '' }}> 
-                            </div> 
-                        @endif 
+                                       {{ $field->is_required ? 'required' : '' }}>
+                                <p class="text-xs text-gray-600 mt-1">الأنواع المسموحة: PDF, Word, Excel, PowerPoint, صور JPG/PNG, ZIP — الحد الأقصى 10MB</p>
+                            </div>
+                        @endif
  
                         @if($field->help_text) 
                             <label class="label py-1"> 

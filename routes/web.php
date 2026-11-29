@@ -15,7 +15,7 @@ Route::get('/', function () {
 // مسارات الضيوف (تسجيل الدخول)
 Route::middleware(['guest'])->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
-    Route::post('/login', [AuthController::class, 'store']);
+    Route::post('/login', [AuthController::class, 'store'])->middleware('throttle:login');
     
 });
 
@@ -49,7 +49,9 @@ Route::prefix('s')->group(function () {
     Route::get('/forms/{uuid}', [StudentFormController::class, 'show'])->name('student.forms.show');
     
     // استقبال وحفظ رد الطالب في قاعدة البيانات
-    Route::post('/forms/{uuid}/submit', [StudentFormController::class, 'submit'])->name('student.forms.submit');
+    Route::post('/forms/{uuid}/submit', [StudentFormController::class, 'submit'])
+        ->middleware('throttle:submissions')
+        ->name('student.forms.submit');
     
     // صفحة نجاح التقديم
     Route::get('/forms/{uuid}/success', [StudentFormController::class, 'success'])->name('student.forms.success');
